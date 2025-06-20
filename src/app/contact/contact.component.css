@@ -1,0 +1,56 @@
+.contact-container {
+  background: linear-gradient(to right, #f0f4f8, #ffffff);
+  border-radius: 12px;
+  width: 100%;
+}
+
+label {
+  font-weight: 600;
+}
+
+button {
+  background: #007bff;
+  border: none;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #0056b3;
+}
+.contact-page {
+  background: linear-gradient(to right, #f9f9f9, #ffffff);
+  border-radius: 12px;
+}
+
+form label {
+  font-weight: 600;
+}
+
+button {
+  background: #007bff;
+  border: none;
+}
+
+button:hover {
+  background: #0056b3;
+  transition: background 0.3s ease-in-out;
+}
+
+.text-danger {
+  font-size: 0.875rem;
+}
+/* contact.component.css */
+.map-responsive {
+  overflow: hidden;
+  padding-bottom: 56.25%;
+  position: relative;
+  height: 0;
+}
+.map-responsive iframe {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+

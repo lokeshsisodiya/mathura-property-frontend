@@ -1,0 +1,43 @@
+<h2>Create New Property</h2>
+
+<form [formGroup]="propertyForm" (ngSubmit)="onSubmit()" class="form-container">
+
+  <label>Title</label>
+  <input type="text" formControlName="title" />
+  <div *ngIf="propertyForm.get('title')?.touched && propertyForm.get('title')?.invalid">
+    <small class="error">Title is required</small>
+  </div>
+
+  <label>Location</label>
+  <input type="text" formControlName="location" />
+  <div *ngIf="propertyForm.get('location')?.touched && propertyForm.get('location')?.invalid">
+    <small class="error">Location is required</small>
+  </div>
+
+  <label>Price</label>
+  <input type="number" formControlName="price" />
+  <div *ngIf="propertyForm.get('price')?.touched && propertyForm.get('price')?.invalid">
+    <small class="error">Price must be at least 10000</small>
+  </div>
+
+  <label>Image URL</label>
+  <input type="text" formControlName="image" placeholder="https://example.com/image.jpg" />
+  <div *ngIf="propertyForm.get('image')?.touched && propertyForm.get('image')?.invalid">
+    <small class="error">Image URL is required</small>
+  </div>
+
+  <label>OR Upload Image</label>
+  <input type="file" (change)="onImageSelected($event)" />
+  <div *ngIf="imageError">
+    <small class="error text-danger">{{ imageError }}</small>
+  </div>
+
+  <div *ngIf="imagePreview">
+    <p>Preview:</p>
+    <img [src]="imagePreview" alt="Preview" style="max-width: 200px; max-height: 200px;" />
+  </div>
+
+  <!-- <button type="submit" [disabled]="propertyForm.invalid && !selectedImage">Create</button> -->
+   <button type="submit" [disabled]="!propertyForm.valid || !propertyForm.value.image">Create</button>
+
+</form>

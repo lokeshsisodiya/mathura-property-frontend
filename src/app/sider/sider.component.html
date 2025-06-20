@@ -1,0 +1,24 @@
+<div class="main-container">
+  <!-- Toggle Button -->
+  <button class="toggle-btn" (click)="toggleSidebar()">
+    <span [ngClass]="{'open': isSidebarOpen}">&#9776;</span>
+  </button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+    <ul>
+      <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="login">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+
+     <app-property-list></app-property-list>
+     
+
+  </div>
+</div>

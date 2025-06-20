@@ -1,0 +1,36 @@
+.auth-form {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.auth-form h2 {
+  font-weight: 700;
+  color: #333;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+input.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.text-danger {
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+button.btn-primary {
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.input-group .btn {
+  border-radius: 0 6px 6px 0;
+}

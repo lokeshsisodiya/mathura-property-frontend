@@ -1,0 +1,94 @@
+.header-container {
+  background-color: #2c3e50;
+  color: white;
+  /* position: sticky; */
+  position: fixed;
+  top: 0;
+   z-index: 1000; 
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  width: max-content;
+   width: 99vw;
+    overflow: hidden;
+    display: flex;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #f1c40f;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+}
+
+.mobile-menu {
+  background-color: #34495e;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification-icon {
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+.notification-icon .badge {
+  width: 10px;
+  height: 10px;
+}
+
+.dropdown .dropdown-menu {
+  background-color: #ecf0f1;
+}
+
+.dropdown .dropdown-item:hover {
+  background-color: #bdc3c7;
+}
+
+/* Hero Section */
+.hero-section {
+  /* background: url('assets/images/banner.jpg') no-repeat center center/cover; */
+  height: 80vh;
+  text-shadow: 1px 1px 4px #000;
+}
+
+/* Property Cards */
+.property-card {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.property-card:hover {
+  transform: scale(1.02);
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+/* Contact */
+.contact-section {
+  background-color: #f9f9f9;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 24px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+}
+

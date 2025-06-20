@@ -1,0 +1,64 @@
+/* .chart-container {
+  margin: 30px auto;
+  max-width: 800px;
+} */
+.chart-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 800px;
+  transition: transform 0.3s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .chart-card {
+    padding: 16px;
+    max-width: 100%;
+  }
+
+  .card-title {
+    font-size: 18px;
+  }
+}
+.total-text {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 16px;
+  color: #333;
+}
+
+.no-data {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+}
+
+.filter-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.total-text {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 16px;
+}
+

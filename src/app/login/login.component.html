@@ -1,0 +1,62 @@
+<div class="auth-form">
+  <h2 class="text-center mb-4">Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email address</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        class="form-control"
+        [ngClass]="{ 'is-invalid': submitted && f['email'].invalid }"
+        placeholder="Enter your email"
+      />
+      <div *ngIf="submitted && f['email'].errors" class="text-danger">
+        <div *ngIf="f['email'].errors['required']">Email is required.</div>
+        <div *ngIf="f['email'].errors['email']">Invalid email format.</div>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <div class="input-group">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          id="password"
+          formControlName="password"
+          class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && f['password'].invalid }"
+          placeholder="Enter your password"
+        />
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="togglePassword()"
+        >
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      <div *ngIf="submitted && f['password'].errors" class="text-danger">
+        <div *ngIf="f['password'].errors['required']">Password is required.</div>
+        <div *ngIf="f['password'].errors['minlength']">Minimum 6 characters required.</div>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="text-danger mb-2">
+      {{ errorMessage }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+
+  <div class="text-center mt-3">
+    <!-- <a routerLink="/forgot-password">Forgot Password?</a> -->
+    <a routerLink="/signup">Create Account</a><br>
+    <!-- <a routerLink="/reset-password/token">reset-password</a> -->
+     <a routerLink="/forgot-password" class="btn btn-link">Forgot Password?</a>
+
+  </div>
+</div>

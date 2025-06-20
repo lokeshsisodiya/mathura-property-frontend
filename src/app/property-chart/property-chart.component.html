@@ -1,0 +1,39 @@
+<!-- 
+<div class="property-chart-card">
+  <h2 class="chart-title">Location-wise Property Distribution</h2>
+
+  <highcharts-chart
+    *ngIf="chartOptions.series?.length"
+    [Highcharts]="Highcharts"
+    [options]="chartOptions"
+    style="width: 100%; height: 400px; display: block;"
+  ></highcharts-chart>
+
+  <p *ngIf="!chartOptions.series?.length" class="no-data">No data available</p>
+  <p class="total-text">Total Properties: {{ totalProperties }}</p>
+</div> -->
+
+<div class="property-chart-card">
+  <h2 class="chart-title">Location-wise Property Distribution</h2>
+
+
+  <!-- <div class="filter-box">
+    <label for="locationSelect">Filter by Location:</label>
+    <select id="locationSelect" [(ngModel)]="selectedLocation" (change)="applyFilter()">
+      <option value="All">All</option>
+      <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+    </select>
+  </div> -->
+
+  <highcharts-chart
+    *ngIf="chartOptions.series?.length"
+    [Highcharts]="Highcharts"
+    [options]="chartOptions"
+    style="width: 100%; height: 400px; display: block;"
+  ></highcharts-chart>
+
+  <p *ngIf="!chartOptions.series?.length" class="no-data">No data available</p>
+
+  <p class="total-text">Total Properties: {{ totalProperties }}</p>
+</div>
+

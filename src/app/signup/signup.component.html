@@ -1,0 +1,87 @@
+<div class="container mt-4">
+  <h2>Signup Form</h2>
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+    <!-- First Name -->
+    <div class="form-group mb-3">
+      <label for="firstName">First Name</label>
+      <input
+        type="text"
+        id="firstName"
+        class="form-control"
+        formControlName="firstName"
+      />
+      <div class="error" *ngIf="submitted && f['firstName'].errors">
+        <small *ngIf="f['firstName'].errors['required']" class="text-danger">First name is required</small>
+        <small *ngIf="f['firstName'].errors['minlength']" class="text-danger">
+          Minimum 2 characters required
+        </small>
+      </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group mb-3">
+      <label for="lastName">Last Name</label>
+      <input
+        type="text"
+        id="lastName"
+        class="form-control"
+        formControlName="lastName"
+      />
+      <div class="error" *ngIf="submitted && f['lastName'].errors">
+        <small *ngIf="f['lastName'].errors['required']" class="text-danger">Last name is required</small>
+        <small *ngIf="f['lastName'].errors['minlength']" class="text-danger">
+          Minimum 2 characters required
+        </small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group mb-3">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        class="form-control"
+        formControlName="email"
+      />
+      <div class="error" *ngIf="submitted && f['email'].errors">
+        <small *ngIf="f['email'].errors['required']" class="text-danger">Email is required</small>
+        <small *ngIf="f['email'].errors['email']" class="text-danger">Invalid email format</small>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group mb-3">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        class="form-control"
+        formControlName="password"
+      />
+      <div class="error" *ngIf="submitted && f['password'].errors">
+        <small *ngIf="f['password'].errors['required']" class="text-danger">Password is required</small>
+        <small *ngIf="f['password'].errors['minlength']" class="text-danger">
+          Minimum 6 characters required
+        </small>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group mb-3">
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        class="form-control"
+        formControlName="confirmPassword"
+      />
+      <div class="error" *ngIf="submitted && (f['confirmPassword'].errors || signupForm.errors?.['mismatch'])">
+        <small *ngIf="f['confirmPassword'].errors?.['required']" class="text-danger">Confirm Password is required</small>
+        <small *ngIf="signupForm.errors?.['mismatch']" class="text-danger">Passwords do not match</small>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Signup</button>
+  </form>
+</div>

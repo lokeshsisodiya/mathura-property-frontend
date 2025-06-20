@@ -1,0 +1,70 @@
+<!-- <h2>Contact Enquiries</h2>
+<h1>hallo bhai</h1>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Message</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let contact of contacts">
+      <td data-label="Name">{{ contact.name }}</td>
+      <td data-label="Email">{{ contact.email }}</td>
+      <td data-label="Phone">{{ contact.phone }}</td>
+      <td data-label="Message">{{ contact.message }}</td>
+      <td data-label="Date">{{ contact.createdAt | date: 'short' }}</td>
+    </tr>
+  </tbody>
+</table> -->
+
+?
+<!-- ////////////////////////// -->
+<div class="main-container">
+  <!-- Toggle Button -->
+  <button class="toggle-btn" (click)="toggleSidebar()">
+    <span [ngClass]="{'open': isSidebarOpen}">&#9776;</span>
+  </button>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+    <ul>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Properties</a></li>
+      <li><a href="#">Clients</a></li>
+      <li><a href="#">Enquiries</a></li>
+      <li><a href="#">Settings</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+
+   <h2>Contact Enquiries</h2>
+<h1>hallo bhai</h1>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Message</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let contact of contacts">
+      <td data-label="Name">{{ contact.name }}</td>
+      <td data-label="Email">{{ contact.email }}</td>
+      <td data-label="Phone">{{ contact.phone }}</td>
+      <td data-label="Message">{{ contact.message }}</td>
+      <td data-label="Date">{{ contact.createdAt | date: 'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+</div>

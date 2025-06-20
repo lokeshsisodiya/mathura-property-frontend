@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h3>All Properties</h3>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Location</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let property of properties; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ property.title }}</td>
+        <td>{{ property.location }}</td>
+        <td>{{ property.price }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteProperty(property._id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

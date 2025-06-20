@@ -1,0 +1,16 @@
+<div class="card-wrapper">
+  <div class="card">
+    <div class="chart-box">
+      <highcharts-chart
+        *ngIf="isPieChartDataAvailable"
+        [Highcharts]="Highcharts"
+        [options]="chartOptions"
+        style="width: 100%; height: 400px; display: block;"
+      ></highcharts-chart>
+
+      <p *ngIf="!isPieChartDataAvailable">No data available</p>
+    </div>
+
+    <p class="total-text">Total Enquiries: {{ totalEnquiries }}</p>
+  </div>
+</div>

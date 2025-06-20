@@ -1,0 +1,63 @@
+<div class="main-container">
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+    <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+                    <div class="mb-4">
+        <app-property-chart [properties]="filteredProperties"></app-property-chart>
+      </div>
+
+    <app-banner-carousel></app-banner-carousel>
+
+    <div class="container my-4">
+      <h2 class="mb-3">Available Properties</h2>
+
+      <!-- Filter Section -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-light px-4"></nav>
+      <div class="row mb-4">
+        <div class="col-md-4 mb-2">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search by Location"
+            [(ngModel)]="filterLocation"
+          />
+        </div>
+        <div class="col-md-3 mb-2">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Min Price"
+            [(ngModel)]="filterMinPrice"
+          />
+        </div>
+        <div class="col-md-3 mb-2">
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Max Price"
+            [(ngModel)]="filterMaxPrice"
+          />
+        </div>
+      </div>
+
+      <div class="row g-4">
+        
+        <div class="col-md-4" *ngFor="let property of filteredProperties">
+          <app-property-card [property]="property"></app-property-card>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+    <ul>
+            <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <!-- <li><a href="login">Logout</a></li> -->
+       <li (click)="logout()"><a href="login">Logout</a></li>
+    </ul>
+  </div>
+</div>

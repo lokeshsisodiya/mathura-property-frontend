@@ -1,0 +1,239 @@
+/* Hero Section */
+.hero-section {
+  /* background: url('assets/images/banner.jpg') no-repeat center center/cover; */
+  height: 80vh;
+  text-shadow: 1px 1px 4px #000;
+}
+
+/* Property Cards */
+.property-card {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.property-card:hover {
+  transform: scale(1.02);
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+/* Contact */
+.contact-section {
+  background-color: #f9f9f9;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 24px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+}
+.home-wrapper {
+  background-color: #f6fbfe;
+  color: #002944;
+}
+
+.project-title {
+  font-weight: 700;
+  border-left: 4px solid #002944;
+  padding-left: 10px;
+}
+
+.project-info .info-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section-title {
+  font-weight: 700;
+  border-left: 4px solid #002944;
+  padding-left: 10px;
+}
+
+.amenity-box {
+  background: #e9f5fb;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.amenity-box:hover {
+  background-color: #d2ecfa;
+  transform: scale(1.05);
+}
+
+.amenity-box i {
+  font-size: 2rem;
+  color: #002944;
+}
+
+.form-title {
+  font-weight: 700;
+  border-left: 4px solid #002944;
+  padding-left: 10px;
+  margin-bottom: 15px;
+}
+
+button.btn-primary {
+  background-color: #002944;
+  border: none;
+  padding: 10px;
+  font-weight: 600;
+}
+.section-title {
+  border-left: 4px solid #002f4b;
+  padding-left: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #002f4b;
+  margin: 30px 0 20px 0;
+}
+
+.social-icons {
+  position: fixed;
+  top: 40%;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+}
+
+.social-icons a {
+  padding: 10px 12px;
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.social-icons a:nth-child(1) { background-color: #3b5998; } /* Facebook */
+.social-icons a:nth-child(2) { background-color: #25D366; } /* WhatsApp */
+.social-icons a:nth-child(3) { background-color: #C13584; } /* Instagram */
+.social-icons a:nth-child(4) { background-color: #FF0000; } /* YouTube */
+
+.social-icons a:hover {
+  opacity: 0.8;
+}
+
+img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+/* Layout Setup */
+.main-container {
+  display: flex;
+  height: auto;
+  overflow: hidden;
+}
+
+/* Toggle Button */
+ .toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  background-color: #3f51b5;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+} 
+
+.toggle-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;              /* 🔴 Most important */
+  padding: 10px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+
+.toggle-btn:hover {
+  background-color: #303f9f;
+}
+
+.toggle-btn span {
+  font-size: 24px;
+  transition: transform 0.4s ease;
+}
+
+.toggle-btn span.open {
+  transform: rotate(90deg);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #263238;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: -250px;
+  height: 100%;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding-top: 60px;
+}
+
+.sidebar-open {
+  left: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background-color: #37474f;
+}
+
+/* Main Content */
+.content {
+  flex-grow: 1;
+  padding: 60px 20px 20px 20px;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.content.shifted {
+  margin-left: 250px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content.shifted {
+    margin-left: 0;
+  }
+}

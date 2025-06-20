@@ -1,0 +1,53 @@
+<div class="container-fluid px-3 py-2">
+
+  <!-- 🔹 Top Summary Cards -->
+  <div class="row mb-3">
+    <app-stat-card *ngFor="let card of summaryCards" [data]="card"></app-stat-card>
+  </div>
+
+  <!-- 🔸 Indented Summary Cards + Pie Charts -->
+  <div class="row mb-3">
+    <div class="col-md-2" *ngFor="let stat of indentStats">
+      <div class="card text-center p-2" [style.background]="stat.color">
+        <h6>{{ stat.title }}</h6>
+        <h3>{{ stat.value }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3 text-center">
+    <div class="col-md-2" *ngFor="let pie of pieCharts">
+      <canvas baseChart
+        [data]="pie.data"
+        [labels]="pie.labels"
+        [type]="'doughnut'"
+        [options]="pie.options">
+      </canvas>
+      <p>{{ pie.title }}</p>
+    </div>
+  </div>
+
+  <!-- 🔸 Scrollable Bar Charts -->
+  <div class="row mb-3">
+    <div class="col-12 mb-3" *ngFor="let bar of barCharts">
+      <div class="card p-3">
+        <div class="d-flex justify-content-between">
+          <h6>{{ bar.title }}</h6>
+          <select class="form-select w-auto" [(ngModel)]="bar.selectedCrop">
+            <option *ngFor="let crop of bar.cropList" [value]="crop">{{ crop }}</option>
+          </select>
+        </div>
+        <div style="overflow-x: auto;">
+          <canvas baseChart
+            [data]="bar.data"
+            [labels]="bar.labels"
+            [type]="'bar'"
+            [options]="bar.options"
+            height="100">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

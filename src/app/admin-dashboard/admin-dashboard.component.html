@@ -1,0 +1,118 @@
+<!-- <div class="dashboard-container">
+<app-header></app-header>
+
+
+  <div class="main-content">
+
+
+    <div class="dashboard-body">
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Properties</h5>
+            <p>{{ totalProperties }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Enquiries</h5>
+            <p>{{ totalEnquiries }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Contacts</h5>
+            <p>{{ totalContacts }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+           <app-enquiry-bar-chart></app-enquiry-bar-chart>
+        </div>
+        <div class="col-md-6">
+          <app-property-chart [properties]="filteredProperties"></app-property-chart>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div> -->
+
+
+
+
+<div class="main-container">
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+    <ul>
+      <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="login">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+
+     <!-- <app-property-list></app-property-list> -->
+      <div class="dashboard-container">
+<!-- <app-header></app-header> -->
+ <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+
+
+  <div class="main-content">
+
+
+    <div class="dashboard-body">
+
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Properties</h5>
+            <p>{{ totalProperties }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Enquiries</h5>
+            <p>{{ totalEnquiries }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card stat-card">
+            <h5>Total Contacts</h5>
+            <p>{{ totalContacts }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+           <app-enquiry-bar-chart></app-enquiry-bar-chart>
+        </div>
+        <div class="col-md-6">
+          <app-property-chart [properties]="filteredProperties"></app-property-chart>
+        </div>
+      </div>
+      
+      <div class="row mt-4">
+        <div class="col-md-6">
+           <app-piechart-property></app-piechart-property>
+        </div>
+        <div class="col-md-6">
+          <app-property-chart [properties]="filteredProperties"></app-property-chart>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+     
+
+  </div>
+</div>

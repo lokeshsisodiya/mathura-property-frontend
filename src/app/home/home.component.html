@@ -1,0 +1,78 @@
+<div class="main-container">
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+     <!-- <app-header (sidebarToggle)="toggleSidebar()"></app-header> -->
+    <ul>
+      <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <!-- <li><a href="login">Logout</a></li> -->
+       <li (click)="logout()"><a href="login">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+     <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+  
+<div class="container-fluid home-wrapper py-4 px-3">
+
+ 
+  <h2 class="project-title">Shri Vrinda Naivedyam</h2>
+
+  <div class="row mt-4 align-items-start">
+    <!-- <app-property-chart></app-property-chart> -->
+    <div class="col-md-8">
+      <div class="project-info justify-content-between">
+        <div class="amenity-box text-center">
+          <i class="bi bi-buildings"></i>
+          <strong>Project Type:</strong> Residential Plots
+        </div>
+        <div class="amenity-box text-center">
+          <i class="bi bi-bar-chart-line"></i>
+          <strong>Area Range:</strong> 119 - 177 Sq. Yards
+        </div>
+        <div class="amenity-box text-center">
+          <i class="bi bi-geo-alt"></i>
+          <strong>Location:</strong> NH-19 Akbarpur
+        </div>
+      </div>
+
+      <p class="description mt-3">
+        Experience premium living with state-of-the-art amenities and a meticulously designed layout.
+        <strong>Shri Vrinda Naivedyam</strong> offers wide open spaces, secure environments, and a peaceful ambiance,
+        making it the perfect choice for families and individuals alike.
+      </p>
+
+  
+      <h4 class="section-title mt-4">Amenities</h4>
+      <div class="row amenities-grid">
+        <div class="col-6 col-md-3" *ngFor="let amenity of amenities">
+          <div class="amenity-box text-center">
+            <i [class]="amenity.icon"></i>
+             <p>{{ amenity.label }}</p>
+          </div>
+        </div>
+      </div>
+
+      <section>
+  <h3 class="section-title">Near By Attractions</h3>
+  <div class="row text-center">
+    <div class="col-6 col-md-3 mb-4" *ngFor="let attraction of attractions">
+      <img [src]="attraction.image" class="img-fluid rounded" />
+      <p class="fw-semibold mt-2">{{ attraction.label }}</p>
+    </div>
+  </div>
+</section>
+    </div>
+
+    <div class="col-md-4">
+      <h4 class="form-title">Yes! I am interested..</h4>
+       <app-contact></app-contact>
+    </div>
+  </div>
+</div>
+  </div>
+</div>

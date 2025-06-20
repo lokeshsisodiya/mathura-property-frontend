@@ -1,0 +1,44 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { EnquiryService } from '../enquiry.service';
+import Swal from 'sweetalert2';
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+@Component({
+  selector: 'app-contact',
+  standalone: true,
+  imports:[CommonModule,ReactiveFormsModule],
+  templateUrl: './contact.component.html',
+  styleUrls: ['./contact.component.css']
+})
+export class ContactComponent {
+  contactForm: FormGroup;
+
+  constructor(private fb: FormBuilder, private enquiryService: EnquiryService) {
+    this.contactForm = this.fb.group({
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      email: ['', [Validators.required, Validators.email]],
+      phone: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
+      message: ['', [Validators.required, Validators.minLength(10)]],
+    });
+  }
+
+  onSubmit() {
+    if (this.contactForm.valid) {
+      this.enquiryService.sendContactMessage(this.contactForm.value).subscribe({
+        next: (res) => {
+          Swal.fire('Success', 'send succsesfully', 'success');
+          this.contactForm.reset();
+        },
+        error: (err) => {
+          console.error('Error:', err);
+          Swal.fire('Error', 'message not send', 'error');
+        }
+      });
+    } else {
+      this.contactForm.markAllAsTouched();
+    }
+  }
+}
+
