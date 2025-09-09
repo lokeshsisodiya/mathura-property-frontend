@@ -11,9 +11,11 @@ import { FormsModule } from '@angular/forms';
 })
 export class PropertyCardComponent {
   @Input() property: any;
-
+  
+  public showChart: boolean = true;
   contactName = '';
   contactPhone = '';
+  selectedPropertyForChart: any = null;
 
   constructor(private enquiryService: EnquiryService) {}
 
@@ -43,4 +45,12 @@ export class PropertyCardComponent {
       }
     });
   }
+  onShowChart(property: any) {
+  this.selectedPropertyForChart = property;
+}
+    hideChart() {
+    this.selectedPropertyForChart = null;
+  }
+
+
 }

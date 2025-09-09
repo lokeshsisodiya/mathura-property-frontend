@@ -96,5 +96,30 @@ getEnquiryStatsByDate(): Observable<any[]> {
   return this.http.get<any[]>(`${this.baseUrl}/enquiries/stats/by-date`);
 }
 
+getPriceGrowth(location: string, type: string): Observable<any> {
+  return this.http.get(`${this.baseUrl}/price-growth?location=${location}&type=${type}`);
+}
+
+  // getPropertyById(id: string) {
+  //   return this.http.get(`${this.baseUrl}/${id}`);
+  // }
+
+  //   updateProperty(id: string, data: any) {
+  //   return this.http.put(`${this.baseUrl}/${id}`, data);
+  // }
+
+//   getPropertyById(id: string) {
+//   return this.http.get(`${this.baseUrl}/${id}`);
+// }
+   getPropertyById(id: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}/properties/${id}`);
+  }
+
+    updateProperty(id: string,data:any): Observable<any> {
+    return this.http.put(`${this.baseUrl}/properties/${id}`,data);
+  }
+  getEnquiryCount(): Observable<{ count: number }> {
+  return this.http.get<{ count: number }>(`${this.baseUrl}/count/enquiries`);
+}
 }
 

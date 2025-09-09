@@ -15,6 +15,8 @@ import { PropertyListRoutingModule } from './property-list-routing.module';
 import { PropertyCardComponent } from '../property-card/property-card.component';
 import { Route } from '@angular/router';
 import { PropertyChartComponent } from '../property-chart/property-chart.component';
+// import { HeaderComponent } from '../header/header.component';
+import { FooterComponent } from '../footer/footer.component';
 @NgModule({
   declarations: [PropertyListComponent],
   imports: [
@@ -25,6 +27,8 @@ PropertyChartComponent,
     ReactiveFormsModule,
     BannerCarouselComponent,
     PropertyListRoutingModule,
+    SharedModule,
+    FooterComponent
   ],
   exports: [PropertyListComponent,HeaderComponent,BannerCarouselComponent] 
 })

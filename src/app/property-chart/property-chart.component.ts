@@ -89,6 +89,8 @@ import { FormsModule } from '@angular/forms';
 })
 export class PropertyChartComponent implements OnChanges {
   @Input() properties: any[] = [];
+  @Input() propertyTitle: string = '';
+
 
   Highcharts: typeof Highcharts = Highcharts;
   chartOptions: Highcharts.Options = {};

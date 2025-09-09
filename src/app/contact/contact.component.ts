@@ -5,17 +5,18 @@ import Swal from 'sweetalert2';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { SidebarService } from '../sidebar.service';
 @Component({
   selector: 'app-contact',
-  standalone: true,
-  imports:[CommonModule,ReactiveFormsModule],
+  standalone: false,
+  // imports:[CommonModule,ReactiveFormsModule],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
   contactForm: FormGroup;
-
-  constructor(private fb: FormBuilder, private enquiryService: EnquiryService) {
+  isSidebarOpen: boolean = false;
+  constructor(private fb: FormBuilder, private enquiryService: EnquiryService,private sidebarService: SidebarService) {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
@@ -39,6 +40,15 @@ export class ContactComponent {
     } else {
       this.contactForm.markAllAsTouched();
     }
+  }
+    toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+      ngOnInit(): void {
+       this.sidebarService.sidebarStatus$.subscribe(status => {
+      this.isSidebarOpen = status;
+    });
   }
 }
 

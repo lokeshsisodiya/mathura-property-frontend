@@ -52,6 +52,6 @@ export class HeaderComponent implements OnInit {
   }
 
   toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;  // ✅ Add this
+    this.isMenuOpen = !this.isMenuOpen; 
   }
 }

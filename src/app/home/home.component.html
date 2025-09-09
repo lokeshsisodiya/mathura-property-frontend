@@ -7,8 +7,9 @@
     <ul>
       <li><a href="property">Properties</a></li>
       <li><a href="contact-list">Enquries</a></li>
+       <li><a href="emi">Emi Calculate</a></li>
       <li><a href="contact">Contact Us</a></li>
-      <!-- <li><a href="login">Logout</a></li> -->
+      <li><a href="about">About</a></li>
        <li (click)="logout()"><a href="login">Logout</a></li>
     </ul>
   </div>
@@ -18,7 +19,7 @@
      <app-header (sidebarToggle)="toggleSidebar()"></app-header>
   
 <div class="container-fluid home-wrapper py-4 px-3">
-
+<app-banner-carousel></app-banner-carousel>
  
   <h2 class="project-title">Shri Vrinda Naivedyam</h2>
 
@@ -73,6 +74,8 @@
        <app-contact></app-contact>
     </div>
   </div>
+  <app-footer></app-footer>
 </div>
   </div>
 </div>
+<!-- <app-footer></app-footer> -->

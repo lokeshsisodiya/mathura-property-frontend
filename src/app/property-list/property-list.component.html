@@ -48,15 +48,21 @@
         </div>
       </div>
     </div>
+    <app-footer></app-footer>
   </div>
 
   <!-- Sidebar -->
   <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
     <ul>
-            <li><a href="property">Properties</a></li>
+            <!-- <li><a href="property">Properties</a></li>
       <li><a href="contact-list">Enquries</a></li>
       <li><a href="contact">Contact Us</a></li>
-      <!-- <li><a href="login">Logout</a></li> -->
+       <li (click)="logout()"><a href="login">Logout</a></li> -->
+             <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+       <li><a href="emi">Emi Calculate</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="about">About</a></li>
        <li (click)="logout()"><a href="login">Logout</a></li>
     </ul>
   </div>

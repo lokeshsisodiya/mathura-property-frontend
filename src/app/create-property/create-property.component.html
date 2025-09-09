@@ -1,4 +1,4 @@
-<h2>Create New Property</h2>
+<!-- <h2>Create New Property</h2>
 
 <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()" class="form-container">
 
@@ -37,7 +37,68 @@
     <img [src]="imagePreview" alt="Preview" style="max-width: 200px; max-height: 200px;" />
   </div>
 
-  <!-- <button type="submit" [disabled]="propertyForm.invalid && !selectedImage">Create</button> -->
+
    <button type="submit" [disabled]="!propertyForm.valid || !propertyForm.value.image">Create</button>
 
+</form> -->
+
+<h2>Create New Property</h2>
+
+<form [formGroup]="propertyForm" (ngSubmit)="onSubmit()" class="form-container">
+
+  <label>Title</label>
+  <input type="text" formControlName="title" />
+  <div *ngIf="propertyForm.get('title')?.touched && propertyForm.get('title')?.invalid">
+    <small class="error">Title is required</small>
+  </div>
+
+  <label>Location</label>
+  <input type="text" formControlName="location" />
+  <div *ngIf="propertyForm.get('location')?.touched && propertyForm.get('location')?.invalid">
+    <small class="error">Location is required</small>
+  </div>
+
+  <label>Price</label>
+  <input type="number" formControlName="price" />
+  <div *ngIf="propertyForm.get('price')?.touched && propertyForm.get('price')?.invalid">
+    <small class="error">Price must be at least 10000</small>
+  </div>
+
+  <label>Image URL</label>
+  <input type="text" formControlName="image" placeholder="https://example.com/image.jpg" />
+
+  <label>OR Upload Image</label>
+  <input type="file" (change)="onImageSelected($event)" />
+  <div *ngIf="imageError">
+    <small class="error text-danger">{{ imageError }}</small>
+  </div>
+
+  <div *ngIf="imagePreview">
+    <p>Preview:</p>
+    <img [src]="imagePreview" alt="Preview" style="max-width: 200px; max-height: 200px;" />
+  </div>
+
+  <label>Future Price Projections</label>
+  <div formArrayName="futurePrice">
+    <div *ngFor="let group of futurePrice.controls; let i = index" [formGroupName]="i" class="future-price-group">
+      <input type="text" formControlName="year" placeholder="Year (e.g. 2026)" />
+      <input type="number" formControlName="value" placeholder="Estimated Price" />
+      <button type="button" (click)="removeFuturePrice(i)" *ngIf="futurePrice.length > 1">Remove</button>
+    </div>
+    <button type="button" (click)="addFuturePrice()">+ Add Future Price</button>
+      <button type="submit" class="btn btn-primary"
+    [disabled]="!propertyForm.valid || (!selectedImage && !propertyForm.value.image)">
+    Create
+  </button>
+  </div>
+
+  <br />
+
+  <!--  Submit button with correct logic -->
+  <!-- <button type="submit" class="btn btn-primary"
+    [disabled]="!propertyForm.valid || (!selectedImage && !propertyForm.value.image)">
+    Create
+  </button> -->
+
 </form>
+

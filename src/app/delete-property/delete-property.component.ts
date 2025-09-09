@@ -1,17 +1,6 @@
-// import { Component } from '@angular/core';
-
-// @Component({
-//   selector: 'app-delete-property',
-//   imports: [],
-//   templateUrl: './delete-property.component.html',
-//   styleUrl: './delete-property.component.css'
-// })
-// export class DeletePropertyComponent {
-
-// }
-
 import { Component, OnInit } from '@angular/core';
 import { EnquiryService } from '../enquiry.service';
+import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -24,7 +13,7 @@ export class DeletePropertyComponent implements OnInit {
 
     properties: any[] = [];
 
-  constructor(private enquiryService: EnquiryService) {}
+  constructor(private enquiryService: EnquiryService,private router: Router) {}
 
   ngOnInit(): void {
     this.fetchProperties();
@@ -58,4 +47,7 @@ export class DeletePropertyComponent implements OnInit {
     });
   }
   
+  goToDetailsPage() {
+  this.router.navigate(['/edit-property/:id']);
+}
 }

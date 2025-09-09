@@ -9,6 +9,7 @@
         <th>Location</th>
         <th>Price</th>
         <th>Actions</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -21,6 +22,15 @@
           <button class="btn btn-danger btn-sm" (click)="deleteProperty(property._id)">
             Delete
           </button>
+        </td>
+                <td>
+<button 
+ 
+  class="btn btn-sm btn-warning mt-2"
+  [routerLink]="['/edit-property', property._id]"
+>
+  Edit Property
+</button>
         </td>
       </tr>
     </tbody>

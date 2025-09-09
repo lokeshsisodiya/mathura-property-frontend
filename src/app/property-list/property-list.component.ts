@@ -16,7 +16,7 @@ export class PropertyListComponent implements OnInit {
     this.isSidebarOpen = !this.isSidebarOpen;
   }
   properties: any[] = [];
-
+  selectedPropertyForChart: any = null;
   filterLocation = '';
   filterMinPrice: number | null = null;
   filterMaxPrice: number | null = null;

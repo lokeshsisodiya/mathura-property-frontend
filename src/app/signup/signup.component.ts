@@ -29,7 +29,8 @@ export class SignupComponent {
       lastName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required]]
+      confirmPassword: ['', [Validators.required]],
+      role: ['user'],
     }, { validator: this.passwordMatchValidator });
   }
 
@@ -68,8 +69,8 @@ onSubmit() {
   get f() {
     return this.signupForm.controls;
   }
-    signupUser(userData: any): Observable<any> {
-    return this.http.post('http://localhost:5000/api/auth/signup', userData);
-  }
+  //   signupUser(userData: any): Observable<any> {
+  //   return this.http.post('http://localhost:5000/api/auth/signup', userData);
+  // }
 }
 

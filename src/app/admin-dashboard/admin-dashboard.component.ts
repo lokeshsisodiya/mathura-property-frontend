@@ -24,8 +24,8 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AdminDashboardComponent implements OnInit {
 
-  totalProperties: number = 120;
-  totalEnquiries: number = 35;
+  totalProperties: number = 0;
+  totalEnquiries: number = 0;
   totalContacts: number = 18;
 
       isSidebarOpen = false;
@@ -42,13 +42,26 @@ export class AdminDashboardComponent implements OnInit {
   constructor(private enquiryService: EnquiryService,private sidebarService: SidebarService,private router: Router) {}
 
   ngOnInit(): void {
-    this.enquiryService.getAllProperties().subscribe({
-      next: (res) => this.properties = res,
-      error: (err) => console.error('Failed to load properties', err)
-    });
+      this.enquiryService.getAllProperties().subscribe({
+    next: (res) => {
+      this.properties = res;
+      this.totalProperties = res.length; 
+    },
+    error: (err) => console.error('Failed to load properties', err)
+  });
+    // this.enquiryService.getAllProperties().subscribe({
+    //   next: (res) => this.properties = res,
+    //   error: (err) => console.error('Failed to load properties', err)
+    // });
       this.sidebarService.sidebarStatus$.subscribe(status => {
       this.isSidebarOpen = status;
     });
+
+  this.enquiryService.getEnquiryCount().subscribe({
+    next: (res) => this.totalEnquiries = res.count,
+    error: (err) => console.error('Failed to get enquiry count', err)
+  });
+  this.getAllContacts();
   }
 
   get filteredProperties() {
@@ -67,6 +80,14 @@ export class AdminDashboardComponent implements OnInit {
   this.router.navigate(['/login']);
 }
   
-
+  getAllContacts(): void {
+    this.enquiryService.getAllContacts().subscribe((contacts: any[]) => {
+      console.log("All Contacts from API:", contacts);
+      // this.contactList = contacts;
+      this.totalEnquiries = contacts.length;
+      // this.prepareBarChart(contacts);
+      // this.preparePieChart(contacts);
+    });
+  }
 }
 

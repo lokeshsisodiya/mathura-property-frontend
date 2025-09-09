@@ -1,35 +1,29 @@
-<!-- <h2>Contact Enquiries</h2>
-<h1>hallo bhai</h1>
-<table class="table table-bordered">
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Phone</th>
-      <th>Message</th>
-      <th>Date</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let contact of contacts">
-      <td data-label="Name">{{ contact.name }}</td>
-      <td data-label="Email">{{ contact.email }}</td>
-      <td data-label="Phone">{{ contact.phone }}</td>
-      <td data-label="Message">{{ contact.message }}</td>
-      <td data-label="Date">{{ contact.createdAt | date: 'short' }}</td>
-    </tr>
-  </tbody>
-</table> -->
+<!-- <h3>Enquiry Charts</h3>
+<div class="row">
+  <div class="col-md-6" style="height: 400px; padding: 10px;">
+    <canvas baseChart
+      [data]="pieChartData"
+      [type]="pieChartType"
+      [options]="pieChartOptions">
+    </canvas>
+  </div>
 
-?
-<!-- ////////////////////////// -->
+  <div class="col-md-6" style="height: 400px; padding: 10px;">
+    <canvas baseChart
+      [datasets]="barChartData.datasets"
+      [labels]="barChartData.labels"
+      [options]="barChartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+</div>
+
+
 <div class="main-container">
-  <!-- Toggle Button -->
   <button class="toggle-btn" (click)="toggleSidebar()">
     <span [ngClass]="{'open': isSidebarOpen}">&#9776;</span>
   </button>
 
-  <!-- Sidebar -->
   <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
     <ul>
       <li><a href="#">Dashboard</a></li>
@@ -40,7 +34,6 @@
     </ul>
   </div>
 
-  <!-- Main Content -->
   <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
 
    <h2>Contact Enquiries</h2>
@@ -67,4 +60,98 @@
 </table>
 
   </div>
+</div> -->
+
+
+
+<div class="main-container">
+
+
+  <!-- Sidebar -->
+  <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+     <!-- <app-header (sidebarToggle)="toggleSidebar()"></app-header> -->
+    <ul>
+      <li><a href="property">Properties</a></li>
+      <li><a href="contact-list">Enquries</a></li>
+       <li><a href="emi">Emi Calculate</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="about">About</a></li>
+       <li (click)="logout()"><a href="login">Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+     <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+  
+     <h3>Enquiry Charts</h3>
+<div class="row">
+  <div class="col-md-6" style="height: 400px; padding: 10px;">
+    <canvas baseChart
+          [datasets]="barChartData.datasets"
+      [labels]="barChartData.labels"
+      [options]="barChartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+
+  <!-- <div class="col-md-6" style="height: 325px; padding: 10px;">
+    <canvas baseChart
+      [datasets]="barChartData.datasets"
+      [labels]="barChartData.labels"
+      [options]="barChartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div> -->
+   <div class="col-md-6" style="height: 400px; padding: 10px;">
+    <canvas baseChart
+          [datasets]="pieChartData.datasets"
+      [labels]="pieChartData.labels"
+      [options]="pieChartOptions">
+      [type]="'bar'">
+    </canvas>
+  </div>
 </div>
+
+  <!-- <button class="toggle-btn" (click)="toggleSidebar()">
+    <span [ngClass]="{'open': isSidebarOpen}">&#9776;</span>
+  </button> -->
+
+  <!-- <div class="sidebar" [ngClass]="{'sidebar-open': isSidebarOpen}">
+    <ul>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Properties</a></li>
+      <li><a href="#">Clients</a></li>
+      <li><a href="#">Enquiries</a></li>
+      <li><a href="#">Settings</a></li>
+    </ul>
+  </div> -->
+
+  <div class="content" [ngClass]="{'shifted': isSidebarOpen}">
+
+   <h2>Contact Enquiries</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Message</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let contact of contacts">
+      <td data-label="Name">{{ contact.name }}</td>
+      <td data-label="Email">{{ contact.email }}</td>
+      <td data-label="Phone">{{ contact.phone }}</td>
+      <td data-label="Message">{{ contact.message }}</td>
+      <td data-label="Date">{{ contact.createdAt | date: 'short' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+</div>
+  </div>
+

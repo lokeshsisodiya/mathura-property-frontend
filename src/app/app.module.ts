@@ -27,7 +27,7 @@ import { HeaderComponent } from './header/header.component';
 import { SiderComponent } from './sider/sider.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { HomeComponent } from './home/home.component';
-import { ContactComponent } from './contact/contact.component';
+// import { ContactComponent } from './contact/contact.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { PropertyChartComponent } from './property-chart/property-chart.component';
@@ -36,7 +36,14 @@ import { EnquiryBarChartComponent } from './enquiry-bar-chart/enquiry-bar-chart.
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { PiechartPropertyComponent } from './piechart-property/piechart-property.component';
 import { NgChartsModule } from 'ng2-charts';
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { EmiCalculatorComponent } from './emi-calculator/emi-calculator.component';
+import { EditPropertyComponent } from './edit-property/edit-property.component';
+import { RouterModule } from '@angular/router';
+import { FooterComponent } from './footer/footer.component';
+import { AboutComponent } from './about/about.component';
+import { ContactComponent } from './contact/contact.component';
+// import { FooterComponent } from './footer/footer.component';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -53,7 +60,11 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     DeletePropertyComponent,
     EnquiryBarChartComponent,
     AdminDashboardComponent,
-
+    EmiCalculatorComponent,
+    AboutComponent,
+    ContactComponent,
+    
+    
     // BannerCarouselComponent
     
   ],
@@ -71,13 +82,15 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     ResetPasswordComponent,
     HeaderComponent,
     NavbarComponent,
-    ContactComponent,
     ForgetPasswordComponent,
     HighchartsChartModule,
    PropertyChartComponent,
    PiechartPropertyComponent,
     NgChartsModule,
-    DashboardComponent
+     EditPropertyComponent,
+     RouterModule,
+     FooterComponent,
+     
 ],
   providers: [],
   bootstrap: [AppComponent]

@@ -23,3 +23,16 @@ button {
   color: red;
   font-size: 13px;
 }
+.error {
+  color: red;
+  font-size: 0.9rem;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: red;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: auto;
+}

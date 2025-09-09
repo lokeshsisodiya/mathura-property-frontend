@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h4>📈 Price Rate Increment Chart</h4>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label>Select Location:</label>
+      <select class="form-select" [(ngModel)]="selectedLocation" (change)="loadGrowthData()">
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label>Select Property Type:</label>
+      <select class="form-select" [(ngModel)]="selectedType" (change)="loadGrowthData()">
+        <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- <canvas baseChart
+          [data]="chartData"
+          [labels]="chartLabels"
+          [options]="chartOptions"
+          chartType="bar">
+  </canvas> -->
+
+  <canvas baseChart
+        [data]="chartData"
+        [options]="chartOptions"
+        chartType="bar">
+</canvas>
+</div>

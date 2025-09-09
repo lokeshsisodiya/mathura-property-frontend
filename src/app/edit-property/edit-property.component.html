@@ -1,0 +1,36 @@
+<h3>Edit Property</h3>
+<form [formGroup]="propertyForm" (ngSubmit)="onSubmit()" class="p-3 border rounded">
+
+  <label>Title</label>
+  <input type="text" class="form-control mb-2" formControlName="title" />
+
+  <label>Location</label>
+  <input type="text" class="form-control mb-2" formControlName="location" />
+
+  <label>Price</label>
+  <input type="number" class="form-control mb-2" formControlName="price" />
+
+  <label>Image URL</label>
+  <input type="text" class="form-control mb-3" formControlName="image" />
+
+  <hr />
+  <h5>Future Price</h5>
+
+  <div formArrayName="futurePrice">
+    <div *ngFor="let group of futurePrice.controls; let i = index" [formGroupName]="i" class="row mb-2">
+      <div class="col">
+        <input type="number" class="form-control" formControlName="year" placeholder="Year" />
+      </div>
+      <div class="col">
+        <input type="number" class="form-control" formControlName="value" placeholder="Value" />
+      </div>
+      <div class="col-auto">
+        <button type="button" class="btn btn-danger" (click)="removeFuturePrice(i)">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-secondary mb-3" (click)="addFuturePrice()">+ Add Future Price</button>
+
+  <button type="submit" class="btn btn-success w-100">Update Property</button>
+</form>

@@ -5,7 +5,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
 import { FormsModule } from '@angular/forms';
-
 const routes: Routes = [
   // { path: '', component: ContactComponent }
   // RouterModule.forChild([{ path: '', component: ContactComponent }])
@@ -13,6 +12,6 @@ const routes: Routes = [
 @NgModule({
   declarations: [],
 
-   imports: [CommonModule, ReactiveFormsModule, FormsModule]
+   imports: [ FormsModule,SharedModule]
 })
 export class ContactModule { }

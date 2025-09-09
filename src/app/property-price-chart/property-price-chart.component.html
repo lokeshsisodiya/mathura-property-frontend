@@ -1,0 +1,14 @@
+<p>property-price-chart works!</p>
+<div class="card p-3 mb-3 shadow-sm">
+  <h5 class="text-center text-success mb-3">
+    {{ propertyTitle || 'Price Growth Chart' }}
+  </h5>
+
+  <canvas
+    baseChart
+    [data]="barChartData"
+    [options]="barChartOptions"
+    [type]="'bar'"
+    style="display: block; height: 400px; width: 100%;">
+  </canvas>
+</div>
